@@ -1,7 +1,7 @@
 /* Color scheme: "void-dark" (see ~/.colors)
    Mapping:
-   #1b1f23  VD_BG          - body / footer background
-   #20252a  VD_BG_PANEL    - navbar, dropdown, table header
+   #1b1f23  VD_BG          - body background
+   #20252a  VD_BG_PANEL    - navbar, dropdown, table header, footer
    #252b30  VD_BG_ELEM     - tiles, table body, hover surfaces
    #c9d1cf  VD_FG          - body text
    #f0f4f2  VD_FG_BRIGHT   - headings, links, nav text
@@ -10,6 +10,11 @@
    #505a63  VD_BORDER      - borders / dividers
    #478061  VD_GREEN       - accent (links, buttons, selection, hover accents)
 */
+
+:root {
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    --border: 1px solid #505a63;
+}
 
 body {
     background-color: #1b1f23;
@@ -49,7 +54,6 @@ p {
 
 a {
     color: #478061;
-    text-align: center;
     text-decoration: none;
 }
 
@@ -58,8 +62,7 @@ a:hover {
     text-decoration: underline;
 }
 
-a:focus-visible,
-button:focus-visible {
+a:focus-visible {
     outline: 2px solid #478061;
     outline-offset: 2px;
 }
@@ -75,44 +78,42 @@ hr {
     margin: 25px auto;
 }
 
-table {
+.table {
     width: 80%;
     box-sizing: border-box;
     margin: 20px auto;
     border-collapse: separate;
     border-spacing: 0;
     background-color: #252b30;
-    border: 1px solid #505a63;
+    border: var(--border);
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--shadow);
 }
 
-th, td {
+.table th,
+.table td {
     padding: 10px;
     text-align: center;
     color: #c9d1cf;
 }
 
-th {
+.table th {
     background-color: #20252a;
-}
-
-li::marker {
-    color: #c9d1cf;
-    font-size: 0.7em;
 }
 
 footer {
     text-align: center;
     padding: 20px;
     margin-top: 40px;
-    background-color: #1b1f23;
-    border-top: 1px solid #505a63;
+    background-color: #20252a;
+    border-top: var(--border);
     margin-left: -8vw;
     margin-right: -8vw;
     box-sizing: border-box;
 }
 
+/* Primary button. .link kept as an alias so existing markup keeps working. */
+.btn,
 .link {
     display: block;
     width: fit-content;
@@ -124,15 +125,28 @@ footer {
     border-radius: 8px;
 }
 
+.btn:hover,
 .link:hover {
-    background-color: #252b30;
-    color: #f0f4f2;
+    background-color: #d8b26b;
+    color: #1b1f23;
     text-decoration: none;
 }
 
-.caption {
+.muted {
     color: #8b949e;
     font-size: 0.85rem;
+}
+
+.center {
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.section {
+    margin-top: 40px;
 }
 
 .tile {
@@ -140,13 +154,35 @@ footer {
     padding: 20px;
     margin: 25px 0;
     margin-top: 50px;
-    border: 1px solid #505a63;
+    border: var(--border);
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--shadow);
     text-align: left;
 }
 .tile:hover {
     border-color: #478061;
+}
+
+/* Tile sized to its content and centered horizontally (External Links tile). */
+.tile--fit {
+    width: fit-content;
+    margin: 25px auto 0;
+    text-align: center;
+}
+
+/* Stack the links in the External Links tile, one per line. */
+.tile--fit a {
+    display: block;
+}
+
+/* Buttons side by side, centered (jmc-network-website tile). */
+.tile--links {
+    text-align: center;
+}
+
+.tile--links .link {
+    display: inline-block;
+    margin: 12px 10px 0;
 }
 
 .cards {
@@ -176,11 +212,11 @@ footer {
     justify-content: center;
     gap: 10px;
     background-color: #20252a;
-    border: 1px solid #505a63;
+    border: var(--border);
     border-radius: 12px;
     padding: 10px;
     margin-bottom: 30px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--shadow);
 }
 
 .navbar a,
@@ -213,9 +249,9 @@ footer {
     left: 0;
     min-width: 180px;
     background-color: #20252a;
-    border: 1px solid #505a63;
+    border: var(--border);
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--shadow);
     padding: 5px;
     z-index: 1000;
 }
@@ -238,31 +274,4 @@ footer {
 
 .dropdown:hover .dropdown-content {
     display: block;
-} 
-.original-pov {
-    margin-top: 2rem;
-    border: 1px solid #505a63;
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-.original-pov summary {
-    padding: 1rem;
-    cursor: pointer;
-    font-weight: bold;
-    user-select: none;
-}
-
-.original-pov summary:hover {
-    background: rgba(230, 230, 230, 0.08);
-}
-
-.original-pov-content {
-    padding: 1rem;
-    border-top: 1px solid #505a63;
-    opacity: 0.85;
-}
-
-.original-pov-content p {
-    margin-bottom: 1rem;
 }
