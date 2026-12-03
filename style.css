@@ -1,27 +1,28 @@
-/* New Color Scheme
-#404E3B: Dark Green
-#2E3429: Deep Green-Grey (footer/surface anchor)
-#56604F: Mid Neutral (disabled/secondary)
-#BAC8B1 Pale Green
-#E6E6E6: Dark White 
-#6C8480: Cool Blue Green
-#7B9669: Darker Pale Green
-#A9B3A8: Muted Grey-Sage (captions)
+/* Color scheme: "void-dark" (see ~/.colors)
+   Mapping:
+   #1b1f23  VD_BG          - body / footer background
+   #20252a  VD_BG_PANEL    - navbar, dropdown, table header
+   #252b30  VD_BG_ELEM     - tiles, table body, hover surfaces
+   #c9d1cf  VD_FG          - body text
+   #f0f4f2  VD_FG_BRIGHT   - headings, links, nav text
+   #8b949e  VD_GRAY        - captions
+   #5b626b  VD_DIM         - dead links
+   #505a63  VD_BORDER      - borders / dividers
+   #478061  VD_GREEN       - accent (links, buttons, selection, hover accents)
 */
 
-
 body {
-    background-color: #404E3B;
-    background-image: radial-gradient(1100px 420px at 50% -140px, rgba(186, 200, 177, 0.12), transparent 70%);
+    background-color: #1b1f23;
+    background-image: radial-gradient(1100px 420px at 50% -140px, rgba(71, 128, 97, 0.12), transparent 70%);
     font-family: "IBM Plex Sans", sans-serif;
-    color: #BAC8B1;
+    color: #c9d1cf;
     margin: 0;
     padding: 0 8%;
 }
 
 h1, h2 {
     text-align: center;
-    color: #E6E6E6;
+    color: #f0f4f2;
 }
 
 h1 {
@@ -35,11 +36,11 @@ h2 {
 
 h3 {
     text-align: center;
-    color: #BAC8B1;
+    color: #c9d1cf;
 }
 
 p {
-    color: #E6E6E6;
+    color: #c9d1cf;
     text-align: center;
     margin: 15px auto;
     width: 50%;
@@ -47,29 +48,29 @@ p {
 }
 
 a {
-    color: #8FA8A3;
+    color: #478061;
     text-align: center;
     text-decoration: none;
 }
 
 a:hover {
-    color: #E6E6E6;
+    color: #f0f4f2;
     text-decoration: underline;
 }
 
 a:focus-visible,
 button:focus-visible {
-    outline: 2px solid #BAC8B1;
+    outline: 2px solid #478061;
     outline-offset: 2px;
 }
 
 ::selection {
-    background: #6C8480;
+    background: #478061;
 }
 
 hr {
     border: 0;
-    border-top: 3px solid #6C8480;
+    border-top: 3px solid #505a63;
     width: 45%;
     margin: 25px auto;
 }
@@ -80,8 +81,8 @@ table {
     margin: 20px auto;
     border-collapse: separate;
     border-spacing: 0;
-    background-color: #7B9669;
-    border: 1px solid #6C8480;
+    background-color: #252b30;
+    border: 1px solid #505a63;
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
@@ -89,15 +90,15 @@ table {
 th, td {
     padding: 10px;
     text-align: center;
-    color: #E6E6E6;
+    color: #c9d1cf;
 }
 
 th {
-    background-color: #6C8480;
+    background-color: #20252a;
 }
 
 li::marker {
-    color: #BAC8B1;
+    color: #c9d1cf;
     font-size: 0.7em;
 }
 
@@ -105,8 +106,8 @@ footer {
     text-align: center;
     padding: 20px;
     margin-top: 40px;
-    background-color: #2E3429;
-    border-top: 1px solid #6C8480;
+    background-color: #1b1f23;
+    border-top: 1px solid #505a63;
     margin-left: -8vw;
     margin-right: -8vw;
     box-sizing: border-box;
@@ -117,35 +118,35 @@ footer {
     width: fit-content;
     margin: 12px auto 0;
     padding: 8px 16px;
-    background-color: #6C8480;
-    color: #E6E6E6;
+    background-color: #478061;
+    color: #f0f4f2;
     font-weight: 600;
     border-radius: 8px;
 }
 
 .link:hover {
-    background-color: #2E3429;
-    color: #E6E6E6;
+    background-color: #252b30;
+    color: #f0f4f2;
     text-decoration: none;
 }
 
 .caption {
-    color: #A9B3A8;
+    color: #8b949e;
     font-size: 0.85rem;
 }
 
 .tile {
-    background-color: #7B9669;
+    background-color: #252b30;
     padding: 20px;
     margin: 25px 0;
     margin-top: 50px;
-    border: 1px solid #6C8480;
+    border: 1px solid #505a63;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     text-align: left;
 }
 .tile:hover {
-    border-color: #BAC8B1;
+    border-color: #478061;
 }
 
 .cards {
@@ -174,8 +175,8 @@ footer {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background-color: #6C8480;
-    border: 1px solid #6C8480;
+    background-color: #20252a;
+    border: 1px solid #505a63;
     border-radius: 12px;
     padding: 10px;
     margin-bottom: 30px;
@@ -185,7 +186,7 @@ footer {
 .navbar a,
 .dropdown button {
     font-family: "IBM Plex Sans", sans-serif;
-    color: #E6E6E6;
+    color: #f0f4f2;
     text-decoration: none;
     background: none;
     border: none;
@@ -197,8 +198,8 @@ footer {
 
 .navbar a:hover,
 .dropdown button:hover {
-    background-color: #7B9669;
-    color: #E6E6E6;
+    background-color: #252b30;
+    color: #f0f4f2;
 }
 
 .dropdown {
@@ -211,8 +212,8 @@ footer {
     top: 100%;
     left: 0;
     min-width: 180px;
-    background-color: #7B9669;
-    border: 1px solid #6C8480;
+    background-color: #20252a;
+    border: 1px solid #505a63;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     padding: 5px;
@@ -225,12 +226,12 @@ footer {
 }
 
 .dropdown-content a:hover {
-    background-color: #6C8480;
+    background-color: #252b30;
 }
 
 .dropdown-content a:not([href]),
 .dropdown-content a:not([href]):hover {
-    color: #56604F;
+    color: #5b626b;
     background-color: transparent;
     cursor: default;
 }
@@ -240,7 +241,7 @@ footer {
 } 
 .original-pov {
     margin-top: 2rem;
-    border: 1px solid #6C8480;
+    border: 1px solid #505a63;
     border-radius: 8px;
     overflow: hidden;
 }
@@ -258,7 +259,7 @@ footer {
 
 .original-pov-content {
     padding: 1rem;
-    border-top: 1px solid #6C8480;
+    border-top: 1px solid #505a63;
     opacity: 0.85;
 }
 
