@@ -18,7 +18,6 @@
 
 body {
     background-color: #1b1f23;
-    background-image: radial-gradient(1100px 420px at 50% -140px, rgba(71, 128, 97, 0.12), transparent 70%);
     font-family: "IBM Plex Sans", sans-serif;
     color: #c9d1cf;
     margin: 0;
@@ -183,6 +182,11 @@ footer {
 .tile--links .link {
     display: inline-block;
     margin: 12px 10px 0;
+}
+
+/* Download links, one per line */
+.download-list a {
+    display: block;
 }
 
 .cards {

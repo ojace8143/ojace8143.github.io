@@ -1,3 +1,9 @@
+# packs
 downloadables/create-server-pack.tar.gz
 downloadables/clientmods.tar.gz
+
+# personal tools
 setup-git.sh
+
+# pi
+.pi/*
