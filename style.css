@@ -8,11 +8,12 @@
    #8b949e  VD_GRAY        - captions
    #5b626b  VD_DIM         - dead links
    #505a63  VD_BORDER      - borders / dividers
-   #478061  VD_GREEN       - accent (links, buttons, selection, hover accents)
+   #478061  VD_GREEN       - accent (buttons, selection, hover accents)
+   #6fae86  VD_GREEN_BR    - links (readable green on dark)
 */
 
 :root {
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     --border: 1px solid #505a63;
 }
 
@@ -21,7 +22,7 @@ body {
     font-family: "IBM Plex Sans", sans-serif;
     color: #c9d1cf;
     margin: 0;
-    padding: 0 8%;
+    padding: 40px 8% 0;
 }
 
 h1, h2 {
@@ -32,6 +33,7 @@ h1, h2 {
 h1 {
     font-size: 2.5rem;
     letter-spacing: 0.02em;
+    margin: 25px 0 0;
 }
 
 h2 {
@@ -47,12 +49,12 @@ p {
     color: #c9d1cf;
     text-align: center;
     margin: 15px auto;
-    width: 50%;
+    max-width: 65ch;
     line-height: 1.6;
 }
 
 a {
-    color: #478061;
+    color: #6fae86;
     text-decoration: none;
 }
 
@@ -72,9 +74,9 @@ a:focus-visible {
 
 hr {
     border: 0;
-    border-top: 3px solid #505a63;
+    border-top: 1px solid #505a63;
     width: 45%;
-    margin: 25px auto;
+    margin: 30px auto;
 }
 
 .table {
@@ -154,12 +156,18 @@ footer {
     margin: 25px 0;
     margin-top: 50px;
     border: var(--border);
-    border-radius: 12px;
+    border-radius: 8px;
     box-shadow: var(--shadow);
     text-align: left;
 }
 .tile:hover {
     border-color: #478061;
+}
+
+/* Tile titles: monospace, left-aligned to match body text. */
+.tile h3 {
+    text-align: left;
+    font-family: "IBM Plex Mono", monospace;
 }
 
 /* Tile sized to its content and centered horizontally (External Links tile). */
@@ -184,9 +192,19 @@ footer {
     margin: 12px 10px 0;
 }
 
-/* Download links, one per line */
+/* Download links as file rows: name left, size right */
+.download-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
 .download-list a {
-    display: block;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    text-align: left;
 }
 
 .cards {
@@ -208,18 +226,24 @@ footer {
 
 .cards .tile p {
     width: 100%;
+    max-width: 100%;
 }
 
 .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     background-color: #20252a;
-    border: var(--border);
-    border-radius: 12px;
+    border: 0;
+    border-bottom: var(--border);
+    border-radius: 0;
     padding: 10px;
-    margin-bottom: 30px;
+    margin: 0 -8vw 30px;
+    box-sizing: border-box;
     box-shadow: var(--shadow);
 }
 
