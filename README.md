@@ -1,28 +1,9 @@
-# Website
+# ojace8143.github.io
 
-# Todo list
+personal website with all of my stuff.
 
-## General
-- [x] Navbar on all subsites
-- [ ] Collect and format server lore, make available to read on website
-- [ ] Add monkeytype API
-- [ ] Improve homepage more, maybe get a solid font
-- [x] Improve styling 
+## access
+Github pages, or clone the repo yourself and access it locally.
 
-## Minecraft Server
-- [x] More downloads related to server
-- [ ] Document mods
-- [ ] Screenshots perhaps
-
-## Future stuff
-- [ ] Move off of github pages to actual server
-- [ ] Dynamic Content
-- [ ] More interactive stuff
-
-# Other Stuff
-new os commit
-
-## Notes
-none so far
-
-but server lore gonna be so fire just wait for it i promise
+## notes and ai use
+AI only used to style project. all content written by me and either manually inserted or had my agent write it word for word as i specified. 

@@ -22,7 +22,7 @@ body {
     font-family: "IBM Plex Sans", sans-serif;
     color: #c9d1cf;
     margin: 0;
-    padding: 40px 8% 0;
+    padding: 0 8% 0;
 }
 
 h1, h2 {
@@ -148,6 +148,97 @@ footer {
 
 .section {
     margin-top: 40px;
+}
+
+/* Hero: page header block. Centered, with a soft radial glow behind it. */
+.hero {
+    position: relative;
+    padding: 56px 0 8px;
+    text-align: center;
+}
+
+/* Soft glow halo behind the heading (subtle, accent-green). */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 380px;
+    background: radial-gradient(ellipse at center, rgba(111, 174, 134, 0.22) 0%, rgba(111, 174, 134, 0.08) 40%, transparent 70%);
+    filter: blur(30px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero h1 {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 1.15;
+    letter-spacing: 0;
+    color: #f0f4f2;
+    margin: 0;
+    text-shadow: 0 0 24px rgba(111, 174, 134, 0.35);
+}
+
+.hero h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #c9d1cf;
+    margin: 12px 0 0;
+}
+
+.hero p {
+    max-width: 65ch;
+    margin: 16px auto 0;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.hero-actions .btn {
+    display: inline-block;
+    margin: 0;
+}
+
+.hero-link {
+    color: #6fae86;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 0;
+}
+
+/* Subpage buttons: centered flex row below the hero, above the divider. */
+.subnav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.subnav .btn {
+    display: inline-block;
+    margin: 0;
+}
+
+@media (max-width: 720px) {
+    .hero {
+        padding: 40px 0 4px;
+    }
+
+    .hero::before {
+        width: 100%;
+        height: 300px;
+    }
 }
 
 .tile {
