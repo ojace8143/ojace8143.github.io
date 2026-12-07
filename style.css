@@ -150,6 +150,13 @@ footer {
     margin-top: 40px;
 }
 
+/* Discord section header: intentionally understated, not a full
+   section heading. */
+.discord-header {
+    font-size: 1rem;
+    color: #8b949e;
+}
+
 /* Hero: page header block. Centered, with a soft radial glow behind it. */
 .hero {
     position: relative;
